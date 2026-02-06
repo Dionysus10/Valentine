@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Comic Sans MS', cursive;
+    background: #ff4d6d;
+    overflow: hidden;
+}
+
+.layer {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    text-align: center;
+    padding-top: 6vh;
+}
+
+.active { display: block; }
+
+/* BOX */
+.box {
+    background: rgba(255,255,255,0.18);
+    width: 90%;
+    max-width: 680px;
+    margin: auto;
+    padding: 80px 20px 130px;
+    border-radius: 32px;
+}
+
+h1 {
+    color: white;
+    font-size: 3.2rem;
+}
+
+.offwhite { color: #fff6e5; }
+.big-text { font-size: 3.8rem; }
+
+/* BUTTON ZONE */
+.buttons {
+    position: relative;
+    margin-top: 60px;
+    height: 140px;
+}
+
+button {
+    font-size: 1.5rem;
+    padding: 16px 42px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* YES */
+.yes {
+    background: #4CAF50;
+    color: white;
+    position: absolute;
+    left: 35%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.45s ease;
+    z-index: 6;
+}
+
+/* YES AFTER NO RUNS */
+.yes.centered {
+    left: 50%;
+    top: 72%;
+    transform: translate(-50%, -50%);
+}
+
+/* YES WINGS */
+.yes::before,
+.yes::after {
+    content: "🪽";
+    position: absolute;
+    top: -12px;
+    font-size: 1.8rem;
+    animation: flap 0.6s infinite alternate;
+}
+.yes::before { left: -30px; }
+.yes::after { right: -30px; }
+
+@keyframes flap {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(10deg); }
+}
+
+/* NO */
+.no {
+    background: #ff1744;
+    color: white;
+    position: absolute;
+    left: 65%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+}
+
+/* RUN ANIMATION */
+.runaway {
+    animation: dash 0.4s linear;
+}
+
+@keyframes dash {
+    from { transform: translate(-50%, -50%) scale(1); }
+    to { transform: translate(220px, -40px) scale(0.6); opacity: 0; }
+}
+
+/* SMOKE + DUST */
+.smoke {
+    position: absolute;
+    font-size: 1.8rem;
+    pointer-events: none;
+    animation: puff 0.6s ease-out forwards;
+}
+
+@keyframes puff {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(2.2); }
+}
+
+/* LAYER 3 BG */
+.layer3-bg {
+    background:
+      linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+      url("ghibli.png") center/cover no-repeat;
+}
+
+/* GIFT */
+.gift {
+    font-size: 4.8rem;
+    cursor: pointer;
+    margin-top: 40px;
+}
+
+/* IMAGE */
+img {
+    max-width: 85%;
+    max-height: 60vh;
+    border-radius: 24px;
+    margin-top: 30px;
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    top: -10px;
+    z-index: 20;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LAYER 1 -->
+<div class="layer active" id="layer1">
+    <div class="box">
+        <h1>Will you be my Valentine? 💘</h1>
+        <div class="buttons">
+            <button class="yes" onclick="goLayer(2)">Yes</button>
+            <button class="no" onclick="runAway(this)">No</button>
+        </div>
+    </div>
+</div>
+
+<!-- LAYER 2 -->
+<div class="layer" id="layer2">
+    <div class="box">
+        <h1>Are you sure cutiepiee? 🥺</h1>
+        <div class="buttons">
+            <button class="yes" onclick="goLayer(3)">Yes</button>
+            <button class="no" onclick="runAway(this)">No</button>
+        </div>
+    </div>
+</div>
+
+<!-- LAYER 3 -->
+<div class="layer layer3-bg" id="layer3">
+    <h1 class="big-text offwhite">You will always be my Valentine 💖</h1>
+    <div class="gift" onclick="goLayer(4)">🎁</div>
+</div>
+
+<!-- LAYER 4 -->
+<div class="layer" id="layer4">
+    <h1 class="big-text offwhite">No going back 😌</h1>
+    <img src="baby.png" alt="Baby">
+</div>
+
+<!-- FOOTSTEPS AUDIO -->
+<audio id="steps" preload="auto">
+    <source src="freesound_community-running-6358.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function goLayer(n) {
+    document.querySelectorAll('.layer').forEach(l => l.classList.remove('active'));
+    document.getElementById('layer' + n).classList.add('active');
+    if (n === 3) startConfetti();
+}
+
+function runAway(btn) {
+    const yesBtn = btn.parentElement.querySelector('.yes');
+    yesBtn.classList.add('centered');
+
+    const audio = document.getElementById('steps');
+    audio.pause();
+    audio.currentTime = 0;
+    audio.play();
+
+    btn.classList.add('runaway');
+
+    const smoke = document.createElement('div');
+    smoke.className = 'smoke';
+    smoke.innerText = '💨💨';
+    smoke.style.left = btn.offsetLeft + 'px';
+    smoke.style.top = btn.offsetTop + 'px';
+    document.body.appendChild(smoke);
+
+    setTimeout(() => {
+        btn.style.left = Math.random() * (window.innerWidth - 120) + 'px';
+        btn.style.top = Math.random() * (window.innerHeight - 120) + 'px';
+        btn.classList.remove('runaway');
+        smoke.remove();
+    }, 400);
+}
+
+function startConfetti() {
+    for (let i = 0; i < 150; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = `hsl(${Math.random()*360},100%,80%)`;
+        c.style.animationDuration = (2 + Math.random() * 2) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>
